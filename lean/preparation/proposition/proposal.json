@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In particular, prove the proposed complete classification that every countable ordinal, including zero, occurs.",
+      "id": "countable-classification",
+      "lean_fragment": "∀ α : Ordinal.{u}, Countable (Set.Iio α) → AgyingiGaba82.Realized.{u} α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance $d:X\\times X\\to[0,\\infty)$ has zero diagonal, satisfies the triangle inequality, and $d(x,y)=d(y,x)=0$ implies $x=y$. Boundedness means that one finite real bound applies to all ordered pairs.",
+      "id": "space-and-distance",
+      "lean_fragment": "(∀ x y, 0 ≤ d x y) ∧\n    (∃ R : ℝ, ∀ x y, d x y ≤ R) ∧\n    (∀ x y, d x y = 0 ↔ x ≤ y) ∧\n    (∀ x, d x x = 0) ∧\n    (∀ x y z, d x z ≤ d x y + d y z) ∧\n    (∀ x y, d x y = 0 → d y x = 0 → x = y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The specialization order $x\\le_d y\\iff d(x,y)=0$ is a complete lattice by Corollary 3.5.",
+      "id": "specialization-complete-lattice",
+      "lean_fragment": "∃ (X : Type (u + 1)) (L : CompleteLattice X) (d : X → X → ℝ) (T : X → X),\n    letI := L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The space is $q$-hyperconvex if for every family of centers $c_i$ and nonnegative finite real radii $r_i,s_i$ satisfying $d(c_i,c_j)\\le r_i+s_j$ for every ordered pair, a point $z$ exists with $d(c_i,z)\\le r_i$ and $d(z,c_i)\\le s_i$ for every $i$.",
+      "id": "arbitrary-double-ball-families",
+      "lean_fragment": "(∀ S : Set (X × ℝ × ℝ),\n      (∀ p ∈ S, 0 ≤ p.2.1 ∧ 0 ≤ p.2.2) →\n      (∀ p ∈ S, ∀ q ∈ S, d p.1 q.1 ≤ p.2.1 + q.2.2) →\n      ∃ z : X, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nonexpansiveness means $d(Tx,Ty)\\le d(x,y)$ for all ordered pairs.",
+      "id": "nonexpansive-self-map",
+      "lean_fragment": "(∀ x y, d (T x) (T y) ≤ d x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $x_0=\\bot$, $x_{\\beta+1}=T(x_\\beta)$ and $x_\\lambda=\\sup_{\\beta<\\lambda}x_\\beta$ at every nonzero limit ordinal. The first fixed stage is exactly $\\alpha$ if $T(x_\\alpha)=x_\\alpha$ and $T(x_\\beta)\\ne x_\\beta$ for every $\\beta<\\alpha$.",
+      "id": "iteration-and-first-fixed-stage",
+      "lean_fragment": "(T (transfiniteIterate T α ⊥) = transfiniteIterate T α ⊥) ∧\n    (∀ β : Ordinal.{u}, β < α →\n      T (transfiniteIterate T β ⊥) ≠ transfiniteIterate T β ⊥)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d811b39be8e4de52e12305735d7489b2d41425fc",
+  "reading": {
+    "en": {
+      "contribution": "Every countable ordinal is attainable. On the directed unit-interval cube indexed by its predecessors, the predecessor-infimum map switches coordinate β to one exactly at stage β+1.",
+      "credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.2 in arXiv:2611.32417v1 (24 November 2026), retained in v2 (30 November 2026). Their Example 6.4 realizes ω+1. Codex’s TrureTuring Blueprint Theorem 1.7 and pinned Lean theorem D5.S3.Topology.QuasiMetric.AgyingiGaba82.problem8_2 establish the general classification.",
+      "motivation": "The least-element orbit of a nonexpansive map can keep changing after the countable stage ω. Problem 8.2 asks which countable ordinals can be the first fixed stage as the space and map vary.",
+      "statement": "Determine which countable ordinals $\\alpha$ occur as the first fixed stage of transfinite Kleene iteration from the least element of a bounded $q$-hyperconvex $T_0$-quasi-metric space $(X,d)$ under a nonexpansive self-map $T:X\\to X$. In particular, prove the proposed complete classification that every countable ordinal, including zero, occurs.",
+      "title": "Agyingi–Gaba Problem 8.2 on exact transfinite Kleene stabilization stages"
+    },
+    "zh": {
+      "contribution": "每个可数序数均可实现。给定序数，以其前驱为坐标构造带定向拟度量的单位区间立方体。取前驱坐标下确界的映射使坐标 β 恰在 β+1 阶段变为一。",
+      "credit": "Collins Amburo Agyingi 与 Yaé Ulrich Gaba 在 2026 年 11 月 24 日的 arXiv:2611.32417v1 提出问题 8.2，11 月 30 日的 v2 保留该问题。两版例 6.4 均实现 ω+1。Codex 的 TrureTuring Blueprint 定理 1.7 和固定版本中的 Lean 定理 D5.S3.Topology.QuasiMetric.AgyingiGaba82.problem8_2 给出完整刻画。",
+      "motivation": "非扩张自映射从最小元出发的轨道到达 ω 时仍可能继续变化。问题 8.2 询问空间和映射可变时，哪些可数序数能成为首次不动的阶段。",
+      "statement": "确定哪些可数序数 $\\alpha$ 能够成为有界 $q$-超凸 $T_0$ 拟度量空间 $(X,d)$ 上非扩张自映射 $T:X\\to X$ 从最小元出发的超限 Kleene 迭代的首次不动阶段。具体而言，证明所提出的完整刻画，即每个可数序数（包括零）均可实现。",
+      "title": "Agyingi–Gaba 问题 8.2：超限 Kleene 迭代的精确稳定阶段"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010912-39AC-AgyingiGabaProblem82ExactKleeneStages",
+  "review_scope": {
+    "boundary_cases": "Zero is realized by the empty-coordinate cube, a singleton. At each nonzero limit, take the supremum over all earlier iterates. Empty families of double balls are included.",
+    "correspondence": {
+      "conclusion": "Every countable ordinal is the least stage at which its witnessing orbit from bottom is fixed.",
+      "correspondence": "Countability is expressed by the predecessor subtype. Image triples preserve all double-ball constraints. The bundled specialization lattice supplies the bottom and limit suprema. The two final clauses test exact first fixedness.",
+      "definitions": "Use §2 for the quasi-metric, T₀ separation, specialization order, nonexpansiveness and equation (1) for compatible double balls. Corollary 3.5 gives the complete specialization lattice.",
+      "hypotheses": "Each countable ordinal is considered independently. The witnesses are a bounded q-hyperconvex T₀ quasi-metric space and a nonexpansive self-map.",
+      "reviewer": "site-review-dZhRmyOmFsKHnszgfBW6orZoG5-nESUfIMktq5dOslI",
+      "scope": "The full classification within the countable ordinals asked for in Problem 8.2. Problem 8.1 quantifies over an already given non-Smyth-complete space. Problem 8.3 concerns an unbounded-space completeness equivalence.",
+      "source_statement": "Collins Amburo Agyingi and Yaé Ulrich Gaba, arXiv:2611.32417v2, §8 Problem 8.2, printed p. 18 (https://arxiv.org/html/2611.32417v2#S8.Thmtheorem2)."
+    },
+    "dependencies": "The frozen target uses Mathlib. The separately checked proof imports problem8_2 from TrureTuring commit 780a0667dd08f5c8c192a3aac162200c3af08b9a. The derivation uses the exact fixed-stage equivalence α ≤ j.",
+    "domains": "Ordinals at level u, an existential carrier in Type (u + 1), finite nonnegative real distances and radii, all sets of center and radii triples.",
+    "nonvacuity": "The pinned construction gives a witness for every ordinal, and the original paper provides an explicit witness for ω+1.",
+    "preparer": "site-publication-d811b39be8e4de52e12305735d7489b2d41425fc",
+    "reviewer": "site-review-dZhRmyOmFsKHnszgfBW6orZoG5-nESUfIMktq5dOslI",
+    "source_sha256": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e",
+    "target_digest": "06dc992da42f4b39e37c47b6c7519ceea95ce9aa4c3c511ae380bafd2703fee9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collins Amburo Agyingi",
+      "Yaé Ulrich Gaba"
+    ],
+    "locator": "§8, Problem 8.2, printed p. 18. Example 6.4, pp. 13–14. Definitions in §2, pp. 2–4, and Corollary 3.5.",
+    "path": "README.md",
+    "prior_credit": "Agyingi and Gaba pose Problem 8.2 and give an exact stage ω+1 in Example 6.4 (including the finite initial orbit). The complete affirmative characterization is given by Codex's TrureTuring dossier and Blueprint Theorem 1.7, with Lean declaration D5.S3.Topology.QuasiMetric.AgyingiGaba82.problem8_2. The result proves realization for every set-sized ordinal.",
+    "revision": "d811b39be8e4de52e12305735d7489b2d41425fc",
+    "sha256": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e"
+  },
+  "source_digest": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e",
+  "sources": {
+    "README.md": {
+      "sha256": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Order.TransfiniteIteration\nimport Mathlib.SetTheory.Ordinal.Arithmetic\nimport Mathlib.Logic.Encodable.Basic\n\nuniverse u\n\n/-- An ordinal is realized if the first fixed stage of iteration from\nthe least element of a bounded q-hyperconvex T₀ quasi-metric space is that ordinal.\nThe complete lattice is the specialization order. Compatible indexed families\nare represented by their sets of center and radius triples. -/\ndef AgyingiGaba82.Realized (α : Ordinal.{u}) : Prop :=\n  ∃ (X : Type (u + 1)) (L : CompleteLattice X) (d : X → X → ℝ) (T : X → X),\n    letI := L\n    (∀ x y, 0 ≤ d x y) ∧\n    (∃ R : ℝ, ∀ x y, d x y ≤ R) ∧\n    (∀ x y, d x y = 0 ↔ x ≤ y) ∧\n    (∀ x, d x x = 0) ∧\n    (∀ x y z, d x z ≤ d x y + d y z) ∧\n    (∀ x y, d x y = 0 → d y x = 0 → x = y) ∧\n    (∀ S : Set (X × ℝ × ℝ),\n      (∀ p ∈ S, 0 ≤ p.2.1 ∧ 0 ≤ p.2.2) →\n      (∀ p ∈ S, ∀ q ∈ S, d p.1 q.1 ≤ p.2.1 + q.2.2) →\n      ∃ z : X, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2) ∧\n    (∀ x y, d (T x) (T y) ≤ d x y) ∧\n    (T (transfiniteIterate T α ⊥) = transfiniteIterate T α ⊥) ∧\n    (∀ β : Ordinal.{u}, β < α →\n      T (transfiniteIterate T β ⊥) ≠ transfiniteIterate T β ⊥)\n\n/-- Problem 8.2: every countable ordinal, including zero, is realized. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : Ordinal.{u}, Countable (Set.Iio α) → AgyingiGaba82.Realized.{u} α\n",
+    "state": "preparing",
+    "target_digest": "06dc992da42f4b39e37c47b6c7519ceea95ce9aa4c3c511ae380bafd2703fee9"
+  },
+  "target_id": "proposition"
+}
