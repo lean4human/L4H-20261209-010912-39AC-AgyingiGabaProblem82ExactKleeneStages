@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty predecessor set makes zero countable. Infinite countable successors and limits are included.",
+      "clause": "countable-classification",
+      "conclusion": "Every ordinal in the requested range has a realizing space and map.",
+      "definitions": "The subtype Set.Iio α consists exactly of the predecessors of α.",
+      "dependencies": "Problem 8.2 specifies countable ordinals. Mathlib Countable gives the corresponding subtype predicate.",
+      "hypotheses": "Countability is imposed on the ordinal. The realizing space has no countability assumption.",
+      "nonvacuity": "The empty cube is a singleton, so zero has a witness. The construction also gives positive stages.",
+      "quantifiers": "Every ordinal α with countably many predecessors.",
+      "scope_and_credit": "The authors ask for the classification. The affirmative answer is due to the separate TrureTuring construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton with zero distance satisfies the axioms and boundedness.",
+      "clause": "space-and-distance",
+      "conclusion": "The witness is a bounded T₀ quasi-metric space.",
+      "definitions": "A nonnegative real-valued distance with zero diagonal, triangle inequality and two-sided T₀ separation.",
+      "dependencies": "The source definitions in §2, with the zero-distance order characterized separately.",
+      "hypotheses": "A single finite upper bound works for every ordered pair. No symmetry is required.",
+      "nonvacuity": "The real interval cube has the asymmetric positive-difference supremum distance and bound one.",
+      "quantifiers": "A space and one distance are chosen for each eligible α. The clauses quantify over all ordered pairs and triples.",
+      "scope_and_credit": "The source supplies the definitions and the directed cube geometry in Lemma 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty supremum is bottom. A singleton lattice is allowed.",
+      "clause": "specialization-complete-lattice",
+      "conclusion": "Its least element and suprema specify the whole transfinite protocol.",
+      "definitions": "The companion field d x y = 0 ↔ x ≤ y identifies the lattice order with specialization.",
+      "dependencies": "Agyingi and Gaba, Corollary 3.5. Nonexpansiveness preserves zero distances and hence the order.",
+      "hypotheses": "Boundedness and q-hyperconvexity give a complete specialization order by Corollary 3.5.",
+      "nonvacuity": "The witness has the pointwise lattice of unit intervals.",
+      "quantifiers": "The complete lattice is bundled with the witnessing space and used throughout the orbit.",
+      "scope_and_credit": "The bundled lattice states the source consequence that makes transfinite iteration well-defined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero radii and empty families are allowed. Repeated triples impose the same constraint, while repeated centers with distinct radii remain separate.",
+      "clause": "arbitrary-double-ball-families",
+      "conclusion": "One z lies in both designated balls of every center. A point for the image triples works for the entire indexed family.",
+      "definitions": "The forward radius is p.2.1 and the backward radius is p.2.2. Indexed families reduce to their image triples.",
+      "dependencies": "Equation (1) in §2. Every set of triples is itself a family via its subtype, giving the reverse translation.",
+      "hypotheses": "Both radii of each member are nonnegative. The ordered pair uses p’s forward radius and q’s backward radius.",
+      "nonvacuity": "The upstream construction takes the coordinatewise supremum of zero and the centers minus their forward radii.",
+      "quantifiers": "Every set of center and radii triples. Compatibility is checked for every ordered pair of its members.",
+      "scope_and_credit": "This is the unrestricted finite-real-radii axiom from the paper, with arbitrary families rather than finite families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the singleton the condition holds with equality.",
+      "clause": "nonexpansive-self-map",
+      "conclusion": "The witness map cannot increase the directed distance.",
+      "definitions": "Nonexpansiveness refers to the directed quasi-metric.",
+      "dependencies": "The paper defines nonexpansiveness in §2. Its Lemma 2.1(a) gives order preservation.",
+      "hypotheses": "All comparable and incomparable pairs are included.",
+      "nonvacuity": "The predecessor-infimum map on the full real cube satisfies the inequality.",
+      "quantifiers": "Every ordered pair in the same space X for the chosen map T : X → X.",
+      "scope_and_credit": "The map and space may vary with α, as the source asks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero there is no earlier stage. At a nonzero limit the value is defined by the full earlier supremum.",
+      "clause": "iteration-and-first-fixed-stage",
+      "conclusion": "The least fixed stage of this particular orbit is α.",
+      "definitions": "Mathlib transfiniteIterate gives the initial point at zero, applies T at successors and takes the supremum of all earlier iterates at nonzero limits.",
+      "dependencies": "Mathlib transfiniteIterate_bot, transfiniteIterate_succ and transfiniteIterate_limit. The fixed-stage equivalence appears in problem8_2 at the pinned commit.",
+      "hypotheses": "The initial point is the bottom of the specialization lattice. The ordinal equations use the same space, map and order.",
+      "nonvacuity": "At stage β < α, coordinate β changes on the next step. At α the orbit is the all-one point and stays fixed.",
+      "quantifiers": "Fixedness is checked at α and excluded at every smaller ordinal β, including limit stages below α.",
+      "scope_and_credit": "Problem 8.2 asks for exact realization. The paper verifies ω+1 in Example 6.4, while TrureTuring proves every eligible stage.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3c07e881f3b8c73f42acf5ef014e8dc36d248f0cec30c4bf32dfc4fcd28af02",
+  "repository": "lean4human/L4H-20261209-010912-39AC-AgyingiGabaProblem82ExactKleeneStages",
+  "reviewer_operation": "site-review-dZhRmyOmFsKHnszgfBW6orZoG5-nESUfIMktq5dOslI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question in both arXiv versions asks exactly which countable ordinals arise as first fixed stages while the space and map vary. All conditions from §2 and Corollary 3.5 are represented. The proposed all-countable-ordinals realization is a complete answer to this classification, and the paper’s separate ω+1 example is credited to its authors.",
+  "source_digest": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e",
+  "target_id": "proposition"
+}
