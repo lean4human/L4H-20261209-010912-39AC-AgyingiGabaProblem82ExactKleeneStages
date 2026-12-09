@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010912-39AC-AgyingiGabaProblem82ExactKleeneStages",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine which countable ordinals $\\alpha$ occur as the first fixed stage of transfinite Kleene iteration from the least element of a bounded $q$-hyperconvex $T_0$-quasi-metric space $(X,d)$ under a nonexpansive self-map $T:X\\to X$. In particular, prove the proposed complete classification that every countable ordinal, including zero, occurs.",
+          "title": "Agyingi–Gaba Problem 8.2 on exact transfinite Kleene stabilization stages",
+          "value": "The source's example shows that ordinary iteration through ω need not reach a fixed point. The classification identifies precisely how far the iteration can last when the space and the nonexpansive map may vary."
+        },
+        "zh": {
+          "statement": "确定哪些可数序数 $\\alpha$ 能够成为有界 $q$-超凸 $T_0$ 拟度量空间 $(X,d)$ 上非扩张自映射 $T:X\\to X$ 从最小元出发的超限 Kleene 迭代的首次不动阶段。具体而言，证明所提出的完整刻画，即每个可数序数（包括零）均可实现。",
+          "title": "Agyingi–Gaba 问题 8.2：超限 Kleene 迭代的精确稳定阶段",
+          "value": "原文例子表明迭代到 ω 阶段时仍可能未达到不动点。该刻画精确确定空间和非扩张映射可变时迭代能够持续的可数序数阶段。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collins Amburo Agyingi",
+          "Yaé Ulrich Gaba"
+        ],
+        "locator": "§8, Problem 8.2, printed p. 18. Example 6.4, pp. 13–14. Definitions in §2, pp. 2–4, and Corollary 3.5.",
+        "path": "README.md",
+        "prior_credit": "Agyingi and Gaba pose Problem 8.2 and give an exact stage ω+1 in Example 6.4 (including the finite initial orbit). The complete affirmative characterization is given by Codex's TrureTuring dossier and Blueprint Theorem 1.7, with Lean declaration D5.S3.Topology.QuasiMetric.AgyingiGaba82.problem8_2. The result proves realization for every set-sized ordinal.",
+        "revision": "d811b39be8e4de52e12305735d7489b2d41425fc",
+        "sha256": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e"
+      },
+      "state": "preparing",
+      "target_digest": "06dc992da42f4b39e37c47b6c7519ceea95ce9aa4c3c511ae380bafd2703fee9"
+    }
+  }
 }
