@@ -24,6 +24,30 @@
           "value": "原文例子表明迭代到 ω 阶段时仍可能未达到不动点。该刻画精确确定空间和非扩张映射可变时迭代能够持续的可数序数阶段。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is realized by the empty-coordinate cube, a singleton. At each nonzero limit, take the supremum over all earlier iterates. Empty families of double balls are included.",
+        "correspondence": {
+          "conclusion": "Every countable ordinal is the least stage at which its witnessing orbit from bottom is fixed.",
+          "correspondence": "Countability is expressed by the predecessor subtype. Image triples preserve all double-ball constraints. The bundled specialization lattice supplies the bottom and limit suprema. The two final clauses test exact first fixedness.",
+          "definitions": "Use §2 for the quasi-metric, T₀ separation, specialization order, nonexpansiveness and equation (1) for compatible double balls. Corollary 3.5 gives the complete specialization lattice.",
+          "hypotheses": "Each countable ordinal is considered independently. The witnesses are a bounded q-hyperconvex T₀ quasi-metric space and a nonexpansive self-map.",
+          "reviewer": "site-review-dZhRmyOmFsKHnszgfBW6orZoG5-nESUfIMktq5dOslI",
+          "scope": "The full classification within the countable ordinals asked for in Problem 8.2. Problem 8.1 quantifies over an already given non-Smyth-complete space. Problem 8.3 concerns an unbounded-space completeness equivalence.",
+          "source_statement": "Collins Amburo Agyingi and Yaé Ulrich Gaba, arXiv:2611.32417v2, §8 Problem 8.2, printed p. 18 (https://arxiv.org/html/2611.32417v2#S8.Thmtheorem2)."
+        },
+        "dependencies": "The frozen target uses Mathlib. The separately checked proof imports problem8_2 from TrureTuring commit 780a0667dd08f5c8c192a3aac162200c3af08b9a. The derivation uses the exact fixed-stage equivalence α ≤ j.",
+        "domains": "Ordinals at level u, an existential carrier in Type (u + 1), finite nonnegative real distances and radii, all sets of center and radii triples.",
+        "evidence": {
+          "audit_sha256": "8d40f48e0e62c8590b9f9e34ffc67c2350887c85524ff144bbdf0437fe94b3ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3c07e881f3b8c73f42acf5ef014e8dc36d248f0cec30c4bf32dfc4fcd28af02"
+        },
+        "nonvacuity": "The pinned construction gives a witness for every ordinal, and the original paper provides an explicit witness for ω+1.",
+        "preparer": "site-publication-d811b39be8e4de52e12305735d7489b2d41425fc",
+        "reviewer": "site-review-dZhRmyOmFsKHnszgfBW6orZoG5-nESUfIMktq5dOslI",
+        "source_sha256": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e",
+        "target_digest": "06dc992da42f4b39e37c47b6c7519ceea95ce9aa4c3c511ae380bafd2703fee9"
+      },
       "source": {
         "authors": [
           "Collins Amburo Agyingi",
@@ -35,7 +59,7 @@
         "revision": "d811b39be8e4de52e12305735d7489b2d41425fc",
         "sha256": "4d46499ceef8e9fd52afe27653626429fe5f91b52e0c7f9ea1d81d74ba29c96e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "06dc992da42f4b39e37c47b6c7519ceea95ce9aa4c3c511ae380bafd2703fee9"
     }
   }
